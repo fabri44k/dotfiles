@@ -179,7 +179,7 @@ location = "https://github.com/noctalia-dev/community-plugins"
 [[plugins.source]]
 name     = "local"
 kind     = "path"
-location = "/home/fabri/.config/noctalia/local-plugins"
+location = "~/.config/noctalia/local-plugins"
 
 [plugin_settings."fabri/clock"]
 default_tab           = "stopwatch"
