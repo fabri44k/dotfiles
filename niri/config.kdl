@@ -1,9 +1,28 @@
-/* Noctalia: blur everywhere without xray for a better look */
+/* Noctalia v5: blur without xray on bar, panels, dock, notifications and OSD */
 layer-rule {
-  match namespace="^noctalia-(background|launcher-overlay|dock)-.*$"
+  match namespace="^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
   background-effect {
     xray false
   }
+}
+
+/* Noctalia v5: blurred wallpaper in the overview ([backdrop] in noctalia config.toml) */
+layer-rule {
+  match namespace="^noctalia-backdrop"
+  place-within-backdrop true
+}
+
+/* Noctalia v5: settings window floating */
+window-rule {
+  match app-id="dev.noctalia.Noctalia"
+  open-floating true
+  default-column-width { fixed 1080; }
+  default-window-height { fixed 920; }
+}
+
+debug {
+  // Lets Noctalia notification actions activate/focus windows
+  honor-xdg-activation-with-invalid-serial
 }
 
 // This config is in the KDL format: https://kdl.dev
@@ -276,8 +295,8 @@ layout {
 // which may be more convenient to use.
 // See the binds section below for more spawn examples.
 
-// This line starts waybar, a commonly used bar for Wayland compositors.
-spawn-at-startup "qs" "-c" "noctalia-shell"
+// Noctalia v5 shell (v4 was: "qs" "-c" "noctalia-shell")
+spawn-at-startup "noctalia"
 spawn-at-startup "/usr/libexec/polkit-mate-authentication-agent-1"
 
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
@@ -386,9 +405,9 @@ binds {
     Ctrl+Space hotkey-overlay-title="Run an Application: wofi" { spawn "wofi" "--show" "drun"; }
     Mod+E hotkey-overlay-title="Open Files: nautilus" { spawn "nautilus" "--new-window"; }
     Mod+B hotkey-overlay-title="Open Browser: Zen" { spawn "flatpak" "run" "app.zen_browser.zen"; }
-    Ctrl+Alt+End hotkey-overlay-title="Session Menu: Spegni/Riavvia/Sospendi" { spawn "qs" "-c" "noctalia-shell" "ipc" "call" "sessionMenu" "toggle"; }
+    Ctrl+Alt+End hotkey-overlay-title="Session Menu: Spegni/Riavvia/Sospendi" { spawn "noctalia" "msg" "panel-toggle" "session"; }
     // Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
-    Ctrl+Alt+Delete hotkey-overlay-title="Lock the Screen (Noctalia)" { spawn "qs" "-c" "noctalia-shell" "ipc" "call" "lockScreen" "lock"; }
+    Ctrl+Alt+Delete hotkey-overlay-title="Lock the Screen (Noctalia)" { spawn "noctalia" "msg" "session" "lock"; }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.

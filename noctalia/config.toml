@@ -1,4 +1,4 @@
-# Noctalia v5: conversione della vecchia config v4 (noctalia/settings.json)
+# Noctalia v5: conversione della vecchia config v4 (noctalia_v4_obsolete/settings.json)
 # Va in: ~/.config/noctalia/config.toml (+ ~/.config/noctalia/palettes/)
 # Scritto per noctalia 5.4.1 (pacchetto Fedora). Riferimento: example.toml upstream
 # Ci sono solo i valori diversi dai default v5 o che conviene tenere espliciti.
@@ -149,7 +149,8 @@ icon_color = "primary"   # v4: colorizeSystemIcon = primary
 
 # Plugin community (sostituisce il plugin v4 usb-drive-manager)
 [widget.usb]
-type = "rylos/usb-manager:bar"
+type            = "rylos/usb-manager:bar"
+hide_when_empty = false   # v4: hideWhenEmpty = false (il plugin di default si nasconde)
 
 # ── Plugin ────────────────────────────────────────────────────────────────────
 # Il plugin "timer" v4 stava nella barra: in v5 (noctalia/timer) esiste solo
@@ -162,6 +163,7 @@ auto_update = "none"   # v4: plugins.autoUpdate = false
 [plugin_settings."rylos/usb-manager"]
 notifications = true    # v4: showNotifications
 auto_mount    = false   # v4: autoMount
+file_manager  = "kitty -e yazi"   # v4: fileBrowser = yazi, terminalCommand = kitty
 
 # ── Control Center ────────────────────────────────────────────────────────────
 # Massimo 6 scorciatoie: rispetto alla v4 mancano NightLight e NoctaliaPerformance
@@ -191,6 +193,7 @@ type = "caffeine"
 enabled             = true
 position            = "bottom"
 auto_hide           = true      # v4: displayMode = auto_hide
+reserve_space       = false     # altrimenti lo spazio del dock resta riservato anche da nascosto
 background_opacity  = 1.0
 active_monitor_only = true      # v4: onlySameOutput
 launcher_position   = "none"    # v4: showLauncherIcon = false

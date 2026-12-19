@@ -73,7 +73,7 @@ Tra parentesi il nome del pacchetto Fedora quando e' diverso.
 ## 9. Desktop niri
 
 - xwayland-satellite
-- quickshell (qs) + noctalia-shell
+- noctalia (v5, repo updates) — shell: barra, notifiche, lock screen
 - polkit-mate — agente polkit avviato da niri
 - wofi — launcher (Ctrl+Space)
 - nautilus — Mod+E
