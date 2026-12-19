@@ -1,0 +1,294 @@
+# Noctalia v5: conversione della vecchia config v4 (noctalia/settings.json)
+# Va in: ~/.config/noctalia/config.toml (+ ~/.config/noctalia/palettes/)
+# Scritto per noctalia 5.4.1 (pacchetto Fedora). Riferimento: example.toml upstream
+# Ci sono solo i valori diversi dai default v5 o che conviene tenere espliciti.
+# NB: le modifiche fatte dalla GUI vanno in ~/.local/state/noctalia/settings.toml
+#     e vincono su questo file.
+
+# ── Shell ─────────────────────────────────────────────────────────────────────
+
+[shell]
+font_family       = "Adwaita Sans"
+avatar_path       = "~/.face"
+telemetry_enabled = false
+time_format       = "{:%H:%M}"
+# In v4 la cronologia appunti era disattivata (enableClipboardHistory = false)
+clipboard_enabled = false
+
+[shell.animation]
+enabled = true
+speed   = 1.0
+
+[shell.shadow]
+direction = "down_right"   # v4: shadowDirection = bottom_right
+
+[shell.panel]
+borders                  = true   # v4: boxBorderEnabled
+launcher_placement       = "floating"
+launcher_position        = "center"
+control_center_placement = "attached"   # v4: panelsAttachedToBar
+session_placement        = "floating"   # v4: sessionMenu.position = center
+
+[shell.launcher]
+sort_by_usage = true
+track_usage   = true
+
+# ── Tema ──────────────────────────────────────────────────────────────────────
+# v4: predefinedScheme = "One" (colorscheme custom) -> palette custom v5
+# File: ~/.config/noctalia/palettes/One.json (stesso formato JSON della v4)
+
+[theme]
+mode              = "dark"
+source            = "custom"
+custom_palette    = "One"
+sync_color_scheme = true   # v4: syncGsettings
+
+# ── Wallpaper ─────────────────────────────────────────────────────────────────
+
+[wallpaper]
+enabled             = true
+directory           = "~/Immagini/HD"
+fill_mode           = "crop"
+transition          = ["fade", "disc", "stripes", "wipe", "pixel", "honeycomb"]
+transition_duration = 1500
+edge_smoothness     = 0.05
+
+[wallpaper.automation]
+enabled          = false
+interval_seconds = 300
+order            = "random"
+
+# Sfondo sfocato nell'overview di niri (v4: wallpaper.overviewBlur/overviewTint)
+# Richiede il layer-rule "noctalia-backdrop" in niri (vedi README.md)
+[backdrop]
+enabled        = true
+blur_intensity = 0.4
+tint_intensity = 0.6
+
+# ── Barra ─────────────────────────────────────────────────────────────────────
+
+[bar]
+order = ["main"]
+
+[bar.main]
+position           = "top"
+thickness          = 34
+background_opacity = 0.87     # v4: useSeparateOpacity + backgroundOpacity
+compositor_blur    = true
+radius             = 12       # v4: frameRadius
+margin_ends        = 20       # v4: barType = floating, marginHorizontal = 20
+margin_edge        = 1        # v4: marginVertical = 1 (alza per una barra più "floating")
+widget_spacing     = 6
+font_scale         = 1.07
+shadow             = true
+auto_hide          = false
+reserve_space      = true
+capsule            = true     # v4: showCapsule
+capsule_opacity    = 1.0
+
+start  = ["launcher", "workspaces"]
+center = []
+end    = ["usb", "tray", "group:sysmon", "notifications", "clock", "control-center"]
+
+# v4: SystemMonitor (CPU %, temp CPU, RAM) era un solo widget: qui sono tre widget sysmon
+# raccolti in un'unica capsula
+[[bar.main.capsule_group]]
+id      = "sysmon"
+members = ["cpu", "cpu-temp", "ram"]
+enabled = true
+
+# ── Widget ────────────────────────────────────────────────────────────────────
+
+# v4: useDistroLogo = true. Il set di glifi v5 non ha il logo Fedora:
+# uso l'icona di sistema (pacchetto fedora-logos)
+[widget.launcher]
+glyph        = "rocket"
+custom_image = "/usr/share/icons/hicolor/256x256/apps/fedora-logo-icon.png"
+
+[widget.workspaces]
+style                     = "regular"
+label_source              = "id"      # v4: labelMode = index
+max_label_chars           = 2         # v4: characterCount
+labels_only_when_occupied = true      # v4: showLabelsOnlyWhenOccupied
+hide_when_empty           = false     # v4: hideUnoccupied
+focused_color             = "primary"
+occupied_color            = "secondary"
+empty_color               = "secondary"
+
+[widget.tray]
+drawer       = true
+hide_passive = false
+pinned       = ["proton.vpn.app.gtk", "pCloud Drive"]
+
+[widget.cpu]
+type        = "sysmon"
+stat        = "cpu_usage"
+font_family = "monospace"   # v4: useMonospaceFont
+
+[widget.cpu-temp]
+type        = "sysmon"
+stat        = "cpu_temp"
+font_family = "monospace"
+
+[widget.ram]
+type        = "sysmon"
+stat        = "ram_used"    # v4: showMemoryAsPercent = false
+font_family = "monospace"
+
+[widget.notifications]
+hide_when_no_unread = false
+
+[widget.clock]
+format         = "{:%H:%M %a, %b %d}"   # v4: "HH:mm ddd, MMM dd"
+tooltip_format = "{:%A %d %B %Y}"
+color          = "tertiary"             # v4: clockColor
+
+[widget.control-center]
+glyph      = "noctalia"
+icon_color = "primary"   # v4: colorizeSystemIcon = primary
+
+# Plugin community (sostituisce il plugin v4 usb-drive-manager)
+[widget.usb]
+type = "rylos/usb-manager:bar"
+
+# ── Plugin ────────────────────────────────────────────────────────────────────
+# Il plugin "timer" v4 stava nella barra: in v5 (noctalia/timer) esiste solo
+# come widget desktop, quindi qui non c'è.
+
+[plugins]
+enabled     = ["rylos/usb-manager"]
+auto_update = "none"   # v4: plugins.autoUpdate = false
+
+[plugin_settings."rylos/usb-manager"]
+notifications = true    # v4: showNotifications
+auto_mount    = false   # v4: autoMount
+
+# ── Control Center ────────────────────────────────────────────────────────────
+# Massimo 6 scorciatoie: rispetto alla v4 mancano NightLight e NoctaliaPerformance
+# (quest'ultima non esiste in v5)
+
+[[control_center.shortcuts]]
+type = "wifi"
+
+[[control_center.shortcuts]]
+type = "bluetooth"
+
+[[control_center.shortcuts]]
+type = "wallpaper"
+
+[[control_center.shortcuts]]
+type = "notification"
+
+[[control_center.shortcuts]]
+type = "power_profile"
+
+[[control_center.shortcuts]]
+type = "caffeine"
+
+# ── Dock ──────────────────────────────────────────────────────────────────────
+
+[dock]
+enabled             = true
+position            = "bottom"
+auto_hide           = true      # v4: displayMode = auto_hide
+background_opacity  = 1.0
+active_monitor_only = true      # v4: onlySameOutput
+launcher_position   = "none"    # v4: showLauncherIcon = false
+show_dots           = true      # v4: inactiveIndicators
+pinned              = []
+
+# ── Notifiche / OSD ───────────────────────────────────────────────────────────
+
+[notification]
+enable_daemon             = true
+position                  = "top_right"
+layer                     = "overlay"   # v4: overlayLayer
+background_opacity        = 0.9
+keep_dismissed_in_history = false       # v4: clearDismissed = true
+
+[osd]
+position      = "top_right"
+hide_delay_ms = 2000   # v4: autoHideMs
+
+# ── Lock screen ───────────────────────────────────────────────────────────────
+
+[lockscreen]
+enabled        = true
+blur_intensity = 0.61   # v4: lockScreenBlur
+tint_intensity = 0.0    # v4: lockScreenTint
+
+# ── Idle ──────────────────────────────────────────────────────────────────────
+# v4: screenOffTimeout = 300, lockTimeout = 660, suspendTimeout = 0, fadeDuration = 5
+
+[idle]
+behavior_order          = ["screen-off", "lock"]
+pre_action_fade_seconds = 5.0
+
+[idle.behavior.screen-off]
+timeout = 300
+action  = "screen_off"
+enabled = true
+
+[idle.behavior.lock]
+timeout = 660
+action  = "lock"
+enabled = true
+
+# ── Session menu ──────────────────────────────────────────────────────────────
+# v4: lock(1) reboot(2) logout(3) shutdown(4), countdown di 10 s, su una riga
+
+[shell.session]
+grid           = false
+show_shortcuts = true
+
+[[shell.session.actions]]
+action            = "lock"
+shortcut          = "1"
+countdown_seconds = 10
+
+[[shell.session.actions]]
+action            = "reboot"
+shortcut          = "2"
+countdown_seconds = 10
+
+[[shell.session.actions]]
+action            = "logout"
+shortcut          = "3"
+countdown_seconds = 10
+
+[[shell.session.actions]]
+action            = "shutdown"
+shortcut          = "4"
+countdown_seconds = 10
+
+[[shell.session.actions]]
+action  = "suspend"
+enabled = false
+
+[[shell.session.actions]]
+action  = "reboot_uefi"
+enabled = false
+
+# ── Servizi ───────────────────────────────────────────────────────────────────
+
+[bluetooth]
+connect_when_enabled = true   # v4: bluetoothAutoConnect
+
+[audio]
+enable_overdrive = false
+enable_sounds    = false
+
+[brightness]
+enable_ddcutil = false
+
+[nightlight]
+enabled           = false
+force             = false
+temperature_day   = 6500
+temperature_night = 4000
+
+[weather]
+enabled = false
+
+[desktop_widgets]
+enabled = false
