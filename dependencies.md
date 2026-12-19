@@ -74,6 +74,7 @@ Tra parentesi il nome del pacchetto Fedora quando e' diverso.
 
 - xwayland-satellite
 - noctalia (v5, repo updates) — shell: barra, notifiche, lock screen
+- zenity — selettore file per i suoni personalizzati del plugin noctalia fabri/clock (opzionale)
 - polkit-mate — agente polkit avviato da niri
 - wofi — launcher (Ctrl+Space)
 - nautilus — Mod+E

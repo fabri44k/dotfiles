@@ -88,7 +88,7 @@ capsule_opacity    = 1.0
 
 start  = ["launcher", "workspaces"]
 center = []
-end    = ["usb", "tray", "group:sysmon", "notifications", "clock", "control-center"]
+end    = ["timer", "usb", "tray", "group:sysmon", "notifications", "clock", "control-center"]
 
 # v4: SystemMonitor (CPU %, temp CPU, RAM) era un solo widget: qui sono tre widget sysmon
 # raccolti in un'unica capsula
@@ -152,13 +152,38 @@ icon_color = "primary"   # v4: colorizeSystemIcon = primary
 type            = "rylos/usb-manager:bar"
 hide_when_empty = false   # v4: hideWhenEmpty = false (il plugin di default si nasconde)
 
+# Al posto del plugin v4 "timer": fork locale di faminec/clock (local-plugins/clock).
+# Pannello con sveglie, fusi orari, cronometro e timer (click sinistro: ultima scheda,
+# click destro: scheda timer). In barra: icona orologio a riposo, icona + tempo
+# con cronometro/timer attivi, come in v4. L'ufficiale noctalia/timer fa solo il countdown.
+[widget.timer]
+type = "fabri/clock:bar"
+
 # ── Plugin ────────────────────────────────────────────────────────────────────
-# Il plugin "timer" v4 stava nella barra: in v5 (noctalia/timer) esiste solo
-# come widget desktop, quindi qui non c'è.
 
 [plugins]
-enabled     = ["rylos/usb-manager"]
+enabled     = ["rylos/usb-manager", "fabri/clock"]
 auto_update = "none"   # v4: plugins.autoUpdate = false
+
+[[plugins.source]]
+name     = "official"
+kind     = "git"
+location = "https://github.com/noctalia-dev/official-plugins"
+
+[[plugins.source]]
+name     = "community"
+kind     = "git"
+location = "https://github.com/noctalia-dev/community-plugins"
+
+# Plugin propri: ~/.config/noctalia/local-plugins (nel repo: noctalia/local-plugins)
+[[plugins.source]]
+name     = "local"
+kind     = "path"
+location = "/home/fabri/.config/noctalia/local-plugins"
+
+[plugin_settings."fabri/clock"]
+default_tab           = "stopwatch"
+default_timer_minutes = 3
 
 [plugin_settings."rylos/usb-manager"]
 notifications = true    # v4: showNotifications
