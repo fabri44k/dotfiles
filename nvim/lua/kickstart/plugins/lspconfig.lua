@@ -213,21 +213,14 @@ return {
 
         -- gopls = {},
 
-        basedpyright = {
-          cmd = { 'basedpyright-langserver', '--stdio' },
+        ty = {
           settings = {
-            basedpyright = {
-              analysis = {
-                autoSearchPaths = true,
-                diagnosticMode = 'openFilesOnly',
-                useLibraryCodeForTypes = true,
-                -- 'standard' | 'recommended' (basedpyright default) | 'all'
-                typeCheckingMode = 'recommended',
-              },
+            ty = {
+              -- 'off' | 'openFilesOnly' (default) | 'workspace'
+              diagnosticMode = 'openFilesOnly',
             },
           },
         },
-        -- sometimes even if they are disabled, they are still active, uninstall them using mason
         -- pylsp = {},
 
         -- ruff = {},
@@ -259,7 +252,7 @@ return {
 
         jsonls = {},
         html = {},
-        sqlls = {},
+        -- sqlls = {},
 
         marksman = {},
 
@@ -290,7 +283,6 @@ return {
         'prettier', -- html/json/yaml/markdown formatter
         'shfmt', -- Shell formatter
         'checkmake', -- Makefile linter (nvim-lint)
-        'markdownlint', -- Markdown linter (nvim-lint)
       })
       require('mason-tool-installer').setup { ensure_installed = ensure_installed }
 
